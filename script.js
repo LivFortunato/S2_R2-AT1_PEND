@@ -1,8 +1,14 @@
-let textoMensagem = document.querySelector("#textoMensagem");
-let btnAlterar = document.querySelector("#btnAlterar");
 
-btnAlterar.addEventListener("click", () => {
+let inputItem = document.querySelector("#inputItem");
+let btnAdicionar = document.querySelector("#btnAdicionar");
+let listaItens = document.querySelector("#listaItens");
 
-    textoMensagem.innerText = "Texto alterado com JavaScript!";
+btnAdicionar.addEventListener("click", () => {
+
+    let item = inputItem.value;
+    let novoItem = document.createElement("li");
+    novoItem.innerText = item;
+    listaItens.appendChild(novoItem);
+    inputItem.value = "";
 
 });
