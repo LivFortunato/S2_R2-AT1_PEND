@@ -1,14 +1,24 @@
-
-let inputItem = document.querySelector("#inputItem");
+let inputTarefa = document.querySelector("#inputTarefa");
 let btnAdicionar = document.querySelector("#btnAdicionar");
-let listaItens = document.querySelector("#listaItens");
+let listaTarefas = document.querySelector("#listaTarefas");
+let mensagem = document.querySelector("#mensagem");
 
 btnAdicionar.addEventListener("click", () => {
 
-    let item = inputItem.value;
-    let novoItem = document.createElement("li");
-    novoItem.innerText = item;
-    listaItens.appendChild(novoItem);
-    inputItem.value = "";
+    let tarefa = inputTarefa.value;
+    if (tarefa === "") {
+        mensagem.innerText = "Tarefa vazia!";
+        mensagem.className = "text-danger fw-bold";
+
+    } else {
+        
+        let novaTarefa = document.createElement("li");
+        novaTarefa.innerText = tarefa;
+        listaTarefas.appendChild(novaTarefa);
+        inputTarefa.value = "";
+        mensagem.innerText = "Tarefa adicionada com sucesso!";
+        mensagem.className = "text-success fw-bold";
+
+    }
 
 });
